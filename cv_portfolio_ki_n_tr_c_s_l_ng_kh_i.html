@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LÊ ĐĂNG KHÔI — Kiến Trúc Sư & Nhà Thiết Kế Không Gian | CV & Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Editorial Serif), Plus Jakarta Sans (Clean Sans), JetBrains Mono (Technical Blueprint Specs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F8F7F4',
+                        paperDark: '#EFECE6',
+                        ink: '#181818',
+                        concrete: '#6E6D68',
+                        gridline: '#DCDAD3',
+                        terracotta: '#A65E3E',
+                        terracottaLight: '#C47A59',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Architectural Blueprint Grid Background Pattern */
+        body {
+            background-color: #F8F7F4;
+            color: #181818;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: 
+                linear-gradient(to right, rgba(220, 218, 211, 0.35) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(220, 218, 211, 0.35) 1px, transparent 1px);
+            background-size: 64px 64px;
+            overflow-x: hidden;
+        }
+
+        /* Architectural Crosshair Corner Marks */
+        .arch-corner {
+            position: relative;
+        }
+        .arch-corner::before,
+        .arch-corner::after {
+            content: '+';
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #A65E3E;
+            line-height: 1;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .arch-corner::before {
+            top: -6px;
+            left: -4px;
+        }
+        .arch-corner::after {
+            bottom: -6px;
+            right: -4px;
+        }
+
+        /* Edit Mode Visual Cues */
+        body.edit-mode-active [contenteditable="true"] {
+            outline: 1.5px dashed #A65E3E;
+            background-color: rgba(166, 94, 62, 0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        body.edit-mode-active [contenteditable="true"]:focus {
+            outline: 2px solid #A65E3E;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F7F4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8C5BC;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A65E3E;
+        }
+
+        /* Image Hover Architectural Zoom */
+        .project-img-wrap img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+        }
+        .project-card:hover .project-img-wrap img {
+            transform: scale(1.04);
+        }
+
+        /* Print Optimization for A4 CV */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                background-image: none !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            header {
+                position: static !important;
+                border-bottom: 1px solid #181818 !important;
+            }
+            section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                padding-top: 1.5rem !important;
+                padding-bottom: 1.5rem !important;
+            }
+            .shadow-sm, .shadow-md, .shadow-xl {
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+
+    <!-- Top Architectural Technical Ruler Strip -->
+    <div class="no-print bg-ink text-paper text-[11px] font-mono tracking-wider py-1.5 px-4 sm:px-8 border-b border-gridline flex flex-wrap justify-between items-center gap-2">
+        <div class="flex items-center gap-4">
+            <span class="text-terracottaLight font-semibold">DOC.REF // LDK-ARCH-CV-2026</span>
+            <span class="hidden md:inline text-stone-400">SCALE 1:100 — METRIC (MM)</span>
+        </div>
+        <div class="flex items-center gap-4 text-stone-300">
+            <span class="hidden sm:inline">10.7769° N, 106.7009° E (HO CHI MINH CITY)</span>
+            <span id="live-status" class="flex items-center gap-1.5 text-emerald-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                SẴN SÀNG HỢP TÁC
+            </span>
+        </div>
+    </div>
+
+    <!-- Sticky Minimalist Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-gridline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 border border-ink flex items-center justify-center font-mono text-xs font-semibold tracking-tighter group-hover:bg-ink group-hover:text-paper transition-colors rounded">
+                    LDK
+                </div>
+                <div>
+                    <div class="font-serif font-semibold text-base sm:text-lg tracking-tight leading-none">LÊ ĐĂNG KHÔI</div>
+                    <div class="font-mono text-[10px] text-concrete tracking-widest uppercase mt-0.5">ARCHITECT // SPATIAL DESIGNER</div>
+                </div>
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-7 font-mono text-xs tracking-wider text-concrete">
+                <a href="#profile" class="hover:text-terracotta transition-colors">01 // HỒ SƠ</a>
+                <a href="#projects" class="hover:text-terracotta transition-colors">02 // DỰ ÁN</a>
+                <a href="#experience" class="hover:text-terracotta transition-colors">03 // KINH NGHIỆM</a>
+                <a href="#skills" class="hover:text-terracotta transition-colors">04 // NĂNG LỰC</a>
+                <a href="#contact" class="hover:text-terracotta transition-colors">05 // LIÊN HỆ</a>
+            </nav>
+
+            <!-- Action Controls: Edit Mode & Export/Print -->
+            <div class="no-print flex items-center gap-2 sm:gap-3">
+                <button id="toggleEditBtn" onclick="toggleEditMode()" 
+                    class="flex items-center gap-1.5 px-3 py-2 text-xs font-mono border border-ink/30 hover:border-terracotta hover:text-terracotta bg-white/70 rounded transition-all cursor-pointer"
+                    title="Bật chế độ nhấp vào chữ để sửa trực tiếp thông tin CV">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                    <span id="editBtnLabel" class="hidden sm:inline">Sửa nội dung</span>
+                </button>
+
+                <button id="downloadHtmlBtn" onclick="exportCleanHTML()" 
+                    class="hidden md:flex items-center gap-1.5 px-3 py-2 text-xs font-mono border border-ink/30 hover:border-ink bg-white/70 rounded transition-all cursor-pointer"
+                    title="Tải xuống file HTML đã chỉnh sửa về máy tính">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Lưu Web</span>
+                </button>
+
+                <button onclick="window.print()" 
+                    class="flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono bg-ink text-paper hover:bg-terracotta rounded transition-colors cursor-pointer shadow-sm">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    <span>In / PDF CV</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Edit Mode Banner Notification -->
+        <div id="editBanner" class="hidden no-print bg-terracotta text-white text-xs font-mono py-2 px-4 sm:px-8 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>CHẾ ĐỘ CHỈNH SỬA ĐANG BẬT: Nhấp trực tiếp vào bất kỳ đoạn văn bản nào để sửa thông tin cá nhân, dự án hoặc kinh nghiệm của bạn.</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="resetDefaultData()" class="underline hover:text-paperDark cursor-pointer">Khôi phục mặc định</button>
+                <button onclick="toggleEditMode()" class="bg-white text-ink px-2.5 py-1 rounded font-semibold hover:bg-paperDark cursor-pointer">Hoàn tất</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-8">
+
+        <!-- HERO SECTION: ARCHITECTURAL DOSSIER COVER -->
+        <section class="py-12 md:py-20 border-b border-gridline">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Left Column: Typography & Identity -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3 py-1 border border-gridline bg-white/80 rounded font-mono text-xs text-concrete">
+                        <span class="w-2 h-2 bg-terracotta rounded-full"></span>
+                        <span data-editable="true">PORTFOLIO & CURRICULUM VITAE — EDITION 2026</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p class="font-mono text-xs sm:text-sm tracking-[0.2em] text-terracotta uppercase" data-editable="true">
+                            KIẾN TRÚC SƯ // THIẾT KẾ KHÔNG GIAN & NỘI THẤT
+                        </p>
+                        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-ink leading-[1.08]" data-editable="true">
+                            Lê Đăng Khôi
+                        </h1>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-concrete max-w-2xl leading-relaxed font-normal" data-editable="true">
+                        “Kiến trúc không chỉ là việc tạo dựng hình khối vật lý, mà là nghệ thuật điêu khắc ánh sáng tự nhiên, kết nối cảm xúc con người với bối cảnh bản địa và vật liệu bền vững.”
+                    </p>
+
+                    <!-- Technical Contact Grid -->
+                    <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-px bg-gridline border border-gridline rounded overflow-hidden">
+                        <div class="bg-paper p-3.5 sm:p-4 flex items-start gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-terracotta mt-0.5 shrink-0"></i>
+                            <div class="min-w-0">
+                                <div class="font-mono text-[10px] uppercase tracking-wider text-concrete">EMAIL LIÊN HỆ</div>
+                                <div class="flex items-center gap-2 mt-0.5">
+                                    <a href="mailto:ledangkhoi0405@gmail.com" class="text-sm font-medium text-ink hover:text-terracotta truncate" data-editable="true" id="heroEmail">ledangkhoi0405@gmail.com</a>
+                                    <button onclick="copyEmail()" class="no-print text-concrete hover:text-terracotta p-1 rounded" title="Sao chép email">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-paper p-3.5 sm:p-4 flex items-start gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-terracotta mt-0.5 shrink-0"></i>
+                            <div>
+                                <div class="font-mono text-[10px] uppercase tracking-wider text-concrete">ĐIỆN THOẠI / ZALO</div>
+                                <div class="text-sm font-medium text-ink mt-0.5" data-editable="true">+84 (0) 909 450 526</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-paper p-3.5 sm:p-4 flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-terracotta mt-0.5 shrink-0"></i>
+                            <div>
+                                <div class="font-mono text-[10px] uppercase tracking-wider text-concrete">ĐỊA ĐIỂM LÀM VIỆC</div>
+                                <div class="text-sm font-medium text-ink mt-0.5" data-editable="true">TP. Hồ Chí Minh, Việt Nam</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-paper p-3.5 sm:p-4 flex items-start gap-3">
+                            <i data-lucide="compass" class="w-4 h-4 text-terracotta mt-0.5 shrink-0"></i>
+                            <div>
+                                <div class="font-mono text-[10px] uppercase tracking-wider text-concrete">CHUYÊN MÔN CHÍNH</div>
+                                <div class="text-sm font-medium text-ink mt-0.5" data-editable="true">Kiến trúc Dân dụng, Nội thất & BIM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="no-print pt-2 flex flex-wrap items-center gap-3">
+                        <a href="#projects" class="px-6 py-3 bg-ink text-paper font-mono text-xs tracking-wider uppercase rounded hover:bg-terracotta transition-colors inline-flex items-center gap-2">
+                            <span>Xem Tuyển Tập Dự Án</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" class="px-6 py-3 border border-ink text-ink font-mono text-xs tracking-wider uppercase rounded hover:bg-ink hover:text-paper transition-colors">
+                            Trao Đổi Hợp Tác
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Architectural Framed Portrait / Studio Visual -->
+                <div class="lg:col-span-5">
+                    <div class="arch-corner border border-gridline bg-white p-3 sm:p-4 rounded shadow-sm">
+                        <div class="flex justify-between items-center font-mono text-[10px] text-concrete pb-2.5 border-b border-gridline mb-3">
+                            <span>FIG 01. ARCHITECTURAL PORTRAIT & STUDIO</span>
+                            <button onclick="changeHeroImage()" class="no-print text-terracotta hover:underline flex items-center gap-1 cursor-pointer">
+                                <i data-lucide="image" class="w-3 h-3"></i> Đổi ảnh
+                            </button>
+                        </div>
+                        
+                        <div class="relative aspect-[4/5] overflow-hidden bg-paperDark rounded">
+                            <img id="heroImage" 
+                                 src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85" 
+                                 onerror="this.src='https://placehold.co/800x1000/EFECE6/181818?text=LE+DANG+KHOI+ARCHITECT'"
+                                 alt="Không gian kiến trúc & chân dung Lê Đăng Khôi" 
+                                 class="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700">
+                            
+                            <!-- Architectural Blueprint Overlay Tag -->
+                            <div class="absolute bottom-3 left-3 right-3 bg-paper/95 backdrop-blur-sm border border-gridline p-3 rounded flex items-center justify-between">
+                                <div>
+                                    <div class="font-mono text-[10px] text-terracotta uppercase">KTS. LÊ ĐĂNG KHÔI</div>
+                                    <div class="text-xs font-medium text-ink" data-editable="true">B.Arch — ĐH Kiến Trúc TP.HCM</div>
+                                </div>
+                                <div class="font-mono text-[11px] text-concrete border-l border-gridline pl-3">
+                                    EXP: 04+ YRS
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center font-mono text-[10px] text-concrete pt-2.5 mt-3 border-t border-gridline">
+                            <span>ELEVATION: +12.40M</span>
+                            <span>GRID: A-01 / NORTH</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 01: PROFILE & DESIGN PHILOSOPHY -->
+        <section id="profile" class="py-16 md:py-24 border-b border-gridline">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                <!-- Section Index Header -->
+                <div class="lg:col-span-4 space-y-3">
+                    <div class="font-mono text-xs text-terracotta tracking-widest uppercase">01 // GIỚI THIỆU CHUNG</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+                        Hồ Sơ & Triết Lý Thiết Kế
+                    </h2>
+                    <div class="w-12 h-0.5 bg-terracotta"></div>
+                    <p class="font-mono text-xs text-concrete pt-2">
+                        APPROACH: CONTEXTUALISM, NATURAL LIGHT & HONEST MATERIALS
+                    </p>
+                </div>
+
+                <!-- Section Content -->
+                <div class="lg:col-span-8 space-y-8">
+                    <div class="space-y-4 text-base text-ink/90 leading-relaxed">
+                        <p data-editable="true">
+                            Tôi là <strong>Lê Đăng Khôi</strong>, Kiến trúc sư chuyên về thiết kế kiến trúc nhà ở đương đại, không gian thương mại và nội thất tối giản tại Việt Nam. Với nền tảng vững chắc từ tư duy hình khối đến triển khai kỹ thuật BIM/CAD chính xác, tôi luôn tìm kiếm sự cân bằng giữa công năng sử dụng thực tế và chiều sâu thẩm mỹ tĩnh tại.
+                        </p>
+                        <p data-editable="true" class="text-concrete">
+                            Trong mỗi đồ án, tôi ưu tiên giải pháp thông gió tự nhiên, khai thác khoảng đệm nhiệt đới (hiên nhà, giếng trời, lam chắn nắng) và sử dụng các vật liệu thô mộc như bê tông trần, đá tự nhiên, gỗ địa phương và gạch nung để công trình có thể “thở” và trường tồn theo thời gian.
+                        </p>
+                    </div>
+
+                    <!-- Architectural Metrics Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-gridline border border-gridline rounded overflow-hidden">
+                        <div class="bg-white p-5">
+                            <div class="font-mono text-[10px] text-concrete uppercase mb-1">KINH NGHIỆM</div>
+                            <div class="font-serif text-3xl font-semibold text-ink" data-editable="true">04+</div>
+                            <div class="text-xs text-concrete mt-1" data-editable="true">Năm hành nghề</div>
+                        </div>
+                        <div class="bg-white p-5">
+                            <div class="font-mono text-[10px] text-concrete uppercase mb-1">CÔNG TRÌNH</div>
+                            <div class="font-serif text-3xl font-semibold text-ink" data-editable="true">25+</div>
+                            <div class="text-xs text-concrete mt-1" data-editable="true">Dự án thực tế</div>
+                        </div>
+                        <div class="bg-white p-5">
+                            <div class="font-mono text-[10px] text-concrete uppercase mb-1">LĨNH VỰC</div>
+                            <div class="font-serif text-3xl font-semibold text-ink" data-editable="true">03</div>
+                            <div class="text-xs text-concrete mt-1" data-editable="true">Kiến trúc • Nội thất • Cảnh quan</div>
+                        </div>
+                        <div class="bg-white p-5">
+                            <div class="font-mono text-[10px] text-concrete uppercase mb-1">CHỨNG CHỈ & GIẢI</div>
+                            <div class="font-serif text-3xl font-semibold text-terracotta" data-editable="true">04</div>
+                            <div class="text-xs text-concrete mt-1" data-editable="true">Đồ án & Giải thưởng</div>
+                        </div>
+                    </div>
+
+                    <!-- Core Design Pillars -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="border border-gridline bg-paper p-5 rounded">
+                            <div class="font-mono text-xs text-terracotta mb-2">01.A // KHÔNG GIAN & ÁNH SÁNG</div>
+                            <h3 class="font-semibold text-ink mb-1.5" data-editable="true">Tổ chức Vi khí hậu</h3>
+                            <p class="text-xs text-concrete leading-relaxed" data-editable="true">
+                                Tối ưu hóa hướng nắng, thông gió chéo và khoảng thông tầng nhằm giảm tiêu thụ năng lượng và tạo trải nghiệm thị giác giàu cảm xúc.
+                            </p>
+                        </div>
+                        <div class="border border-gridline bg-paper p-5 rounded">
+                            <div class="font-mono text-xs text-terracotta mb-2">01.B // VẬT LIỆU BẢN ĐỊA</div>
+                            <h3 class="font-semibold text-ink mb-1.5" data-editable="true">Tính chân thực bề mặt</h3>
+                            <p class="text-xs text-concrete leading-relaxed" data-editable="true">
+                                Tôn vinh vẻ đẹp nguyên bản của đá mài, gỗ tự nhiên, vữa hiệu ứng và thép sơn tĩnh điện với chi tiết cấu tạo tinh gọn.
+                            </p>
+                        </div>
+                        <div class="border border-gridline bg-paper p-5 rounded">
+                            <div class="font-mono text-xs text-terracotta mb-2">01.C // KỸ THUẬT & THI CÔNG</div>
+                            <h3 class="font-semibold text-ink mb-1.5" data-editable="true">Chính xác đến từng mm</h3>
+                            <p class="text-xs text-concrete leading-relaxed" data-editable="true">
+                                Kiểm soát chặt chẽ từ bản vẽ ý tưởng đến hồ sơ kỹ thuật thi công (Shopdrawing) và giám sát tác giả tại công trường.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02: SELECTED ARCHITECTURAL WORKS (PORTFOLIO) -->
+        <section id="projects" class="py-16 md:py-24 border-b border-gridline">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="space-y-3">
+                    <div class="font-mono text-xs text-terracotta tracking-widest uppercase">02 // TUYỂN TẬP ĐỒ ÁN & CÔNG TRÌNH</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+                        Dự Án Kiến Trúc Tiêu Biểu
+                    </h2>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="no-print flex flex-wrap gap-2 font-mono text-xs" id="projectFilters">
+                    <button onclick="filterProjects('all')" class="filter-btn active px-3.5 py-2 rounded border border-ink bg-ink text-paper transition-colors cursor-pointer" data-filter="all">
+                        TẤT CẢ (06)
+                    </button>
+                    <button onclick="filterProjects('residential')" class="filter-btn px-3.5 py-2 rounded border border-gridline bg-white text-ink hover:border-ink transition-colors cursor-pointer" data-filter="residential">
+                        NHÀ Ở & BIỆT THỰ
+                    </button>
+                    <button onclick="filterProjects('commercial')" class="filter-btn px-3.5 py-2 rounded border border-gridline bg-white text-ink hover:border-ink transition-colors cursor-pointer" data-filter="commercial">
+                        THƯƠNG MẠI & VĂN PHÒNG
+                    </button>
+                    <button onclick="filterProjects('interior')" class="filter-btn px-3.5 py-2 rounded border border-gridline bg-white text-ink hover:border-ink transition-colors cursor-pointer" data-filter="interior">
+                        NỘI THẤT & CẢNH QUAN
+                    </button>
+                </div>
+            </div>
+
+            <!-- Portfolio Architectural Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid">
+                <!-- Project cards will be dynamically rendered & editable -->
+            </div>
+
+            <!-- Add New Project Button (Visible in Edit Mode or Hover) -->
+            <div class="no-print mt-8 flex justify-center">
+                <button onclick="openAddProjectModal()" class="inline-flex items-center gap-2 px-5 py-2.5 border border-dashed border-terracotta text-terracotta hover:bg-terracotta hover:text-white font-mono text-xs rounded transition-colors cursor-pointer">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>THÊM DỰ ÁN MỚI VÀO PORTFOLIO</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 03: EXPERIENCE & EDUCATION -->
+        <section id="experience" class="py-16 md:py-24 border-b border-gridline">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                <!-- Header -->
+                <div class="lg:col-span-4 space-y-3">
+                    <div class="font-mono text-xs text-terracotta tracking-widest uppercase">03 // QUÁ TRÌNH CÔNG TÁC</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+                        Kinh Nghiệm & Học Vấn
+                    </h2>
+                    <div class="w-12 h-0.5 bg-terracotta"></div>
+                    <p class="text-sm text-concrete pt-2 leading-relaxed">
+                        Hành trình rèn luyện tư duy kiến trúc từ giảng đường đại học đến thực tiễn triển khai các dự án dân dụng và thương mại quy mô.
+                    </p>
+                </div>
+
+                <!-- Timeline Grid -->
+                <div class="lg:col-span-8 space-y-10">
+                    
+                    <!-- Work Experience Block -->
+                    <div>
+                        <div class="font-mono text-xs uppercase tracking-wider text-ink bg-paperDark px-4 py-2 border border-gridline rounded-t flex justify-between">
+                            <span>A // KINH NGHIỆM LÀM VIỆC CHUYÊN MÔN</span>
+                            <span>2022 — HIỆN TẠI</span>
+                        </div>
+                        <div class="border-x border-b border-gridline bg-white divide-y divide-gridline rounded-b">
+                            
+                            <!-- Role 1 -->
+                            <div class="p-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                <div class="sm:col-span-4">
+                                    <div class="font-mono text-xs text-terracotta font-medium" data-editable="true">2024 — HIỆN TẠI</div>
+                                    <div class="font-mono text-[11px] text-concrete mt-1" data-editable="true">TP. Hồ Chí Minh</div>
+                                </div>
+                                <div class="sm:col-span-8 space-y-2">
+                                    <h3 class="font-serif text-xl font-semibold text-ink" data-editable="true">Kiến Trúc Sư Chủ Trì Thiết Kế (Project Architect)</h3>
+                                    <div class="font-mono text-xs text-concrete uppercase" data-editable="true">STUDIO KIẾN TRÚC & NỘI THẤT ĐƯƠNG ĐẠI</div>
+                                    <ul class="text-sm text-ink/85 space-y-1.5 list-disc pl-4 pt-1" data-editable="true">
+                                        <li>Chủ trì phát triển ý tưởng kiến trúc (Concept Design) và phối cảnh 3D cho các công trình biệt thự nghỉ dưỡng, nhà phố nhiệt đới và boutique café.</li>
+                                        <li>Điều phối hồ sơ kỹ thuật thi công (BIM/Revit & AutoCAD), làm việc trực tiếp với kỹ sư kết cấu, MEP và nhà thầu.</li>
+                                        <li>Trình bày phương án thiết kế với chủ đầu tư và giám sát tác giả tại công trường đảm bảo tính thẩm mỹ chuẩn xác.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Role 2 -->
+                            <div class="p-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                <div class="sm:col-span-4">
+                                    <div class="font-mono text-xs text-terracotta font-medium" data-editable="true">2022 — 2024</div>
+                                    <div class="font-mono text-[11px] text-concrete mt-1" data-editable="true">TP. Hồ Chí Minh</div>
+                                </div>
+                                <div class="sm:col-span-8 space-y-2">
+                                    <h3 class="font-serif text-xl font-semibold text-ink" data-editable="true">Kiến Trúc Sư Thiết Kế & Triển Khai (Junior Architect)</h3>
+                                    <div class="font-mono text-xs text-concrete uppercase" data-editable="true">CÔNG TY TƯ VẤN THIẾT KẾ KIẾN TRÚC XÂY DỰNG</div>
+                                    <ul class="text-sm text-ink/85 space-y-1.5 list-disc pl-4 pt-1" data-editable="true">
+                                        <li>Tham gia dựng hình 3D kiến trúc, nội thất bằng SketchUp/Rhino và diễn họa ánh sáng, vật liệu chân thực qua Enscape & V-Ray.</li>
+                                        <li>Triển khai chi tiết cấu tạo kiến trúc, bóc tách khối lượng vật liệu hoàn thiện và lập bảng thông số kỹ thuật (Material Board).</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Education & Certifications Block -->
+                    <div>
+                        <div class="font-mono text-xs uppercase tracking-wider text-ink bg-paperDark px-4 py-2 border border-gridline rounded-t flex justify-between">
+                            <span>B // HỌC VẤN & CHỨNG CHỈ CHUYÊN NGÀNH</span>
+                            <span>ACADEMIC</span>
+                        </div>
+                        <div class="border-x border-b border-gridline bg-white divide-y divide-gridline rounded-b">
+                            <div class="p-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                <div class="sm:col-span-4">
+                                    <div class="font-mono text-xs text-terracotta font-medium" data-editable="true">2018 — 2023</div>
+                                    <div class="font-mono text-[11px] text-concrete mt-1" data-editable="true">Hệ Chính Quy</div>
+                                </div>
+                                <div class="sm:col-span-8 space-y-1.5">
+                                    <h3 class="font-serif text-xl font-semibold text-ink" data-editable="true">Cử Nhân Kiến Trúc (Bachelor of Architecture)</h3>
+                                    <div class="font-mono text-xs text-concrete uppercase" data-editable="true">TRƯỜNG ĐẠI HỌC KIẾN TRÚC TP. HỒ CHÍ MINH (UAH)</div>
+                                    <p class="text-sm text-ink/85 pt-1" data-editable="true">
+                                        Chuyên ngành Kiến trúc Công trình. Đồ án tốt nghiệp tập trung vào giải pháp kiến trúc sinh thái thích ứng khí hậu nhiệt đới gió mùa tại đô thị phía Nam.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="p-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                <div class="sm:col-span-4">
+                                    <div class="font-mono text-xs text-terracotta font-medium" data-editable="true">2023 — 2025</div>
+                                    <div class="font-mono text-[11px] text-concrete mt-1" data-editable="true">Đào Tạo Nâng Cao</div>
+                                </div>
+                                <div class="sm:col-span-8 space-y-1.5">
+                                    <h3 class="font-serif text-lg font-semibold text-ink" data-editable="true">Chứng Chỉ Ứng Dụng BIM Revit & Kiến Trúc Xanh LOTUS</h3>
+                                    <p class="text-sm text-ink/85" data-editable="true">
+                                        Hoàn thành khóa đào tạo quy trình phối hợp mô hình thông tin công trình (BIM) và tiêu chuẩn thiết kế tiết kiệm năng lượng.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 04: TECHNICAL SKILLS & SOFTWARE STACK -->
+        <section id="skills" class="py-16 md:py-24 border-b border-gridline">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                <div class="lg:col-span-4 space-y-3">
+                    <div class="font-mono text-xs text-terracotta tracking-widest uppercase">04 // CÔNG CỤ & KỸ NĂNG</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+                        Năng Lực Chuyên Môn & Phần Mềm
+                    </h2>
+                    <div class="w-12 h-0.5 bg-terracotta"></div>
+                    <p class="text-sm text-concrete pt-2 leading-relaxed">
+                        Làm chủ hệ sinh thái công cụ từ phác thảo ý tưởng, mô hình hóa BIM/3D, diễn họa vật liệu đến dàn trang hồ sơ kiến trúc.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Software Proficiency Matrix -->
+                    <div class="border border-gridline bg-white p-6 rounded space-y-5">
+                        <div class="flex items-center justify-between border-b border-gridline pb-3">
+                            <span class="font-mono text-xs font-semibold uppercase tracking-wider">PHẦN MỀM KIẾN TRÚC & BIM</span>
+                            <span class="font-mono text-[10px] text-terracotta">CAD / 3D / RENDER</span>
+                        </div>
+
+                        <div class="space-y-4 font-mono text-xs">
+                            <!-- Skill 1 -->
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="font-medium text-ink" data-editable="true">AutoCAD (2D Technical Drafting)</span>
+                                    <span class="text-concrete" data-editable="true">95%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-paperDark rounded-full overflow-hidden">
+                                    <div class="bg-ink h-full rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 2 -->
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="font-medium text-ink" data-editable="true">Autodesk Revit (BIM Modeling)</span>
+                                    <span class="text-concrete" data-editable="true">88%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-paperDark rounded-full overflow-hidden">
+                                    <div class="bg-ink h-full rounded-full" style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 3 -->
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="font-medium text-ink" data-editable="true">SketchUp Pro & LayOut</span>
+                                    <span class="text-concrete" data-editable="true">95%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-paperDark rounded-full overflow-hidden">
+                                    <div class="bg-ink h-full rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 4 -->
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="font-medium text-ink" data-editable="true">Enscape / V-Ray / Lumion</span>
+                                    <span class="text-concrete" data-editable="true">90%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-paperDark rounded-full overflow-hidden">
+                                    <div class="bg-terracotta h-full rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 5 -->
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="font-medium text-ink" data-editable="true">Rhino 3D & Grasshopper</span>
+                                    <span class="text-concrete" data-editable="true">78%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-paperDark rounded-full overflow-hidden">
+                                    <div class="bg-ink h-full rounded-full" style="width: 78%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 6 -->
+                            <div>
+                                <div class="flex justify-between mb-1.5">
+                                    <span class="font-medium text-ink" data-editable="true">Adobe Suite (Ps, Ai, Id)</span>
+                                    <span class="text-concrete" data-editable="true">92%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-paperDark rounded-full overflow-hidden">
+                                    <div class="bg-terracotta h-full rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Architectural Competencies -->
+                    <div class="border border-gridline bg-white p-6 rounded flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-gridline pb-3">
+                                <span class="font-mono text-xs font-semibold uppercase tracking-wider">KỸ NĂNG HÀNH NGHỀ</span>
+                                <span class="font-mono text-[10px] text-terracotta">CORE COMPETENCIES</span>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <span class="px-3 py-1.5 bg-paper border border-gridline rounded font-mono text-xs text-ink" data-editable="true">Phát triển Concept & Phân tích hiện trạng</span>
+                                <span class="px-3 py-1.5 bg-paper border border-gridline rounded font-mono text-xs text-ink" data-editable="true">Triển khai Hồ sơ Kỹ thuật Thi công</span>
+                                <span class="px-3 py-1.5 bg-paper border border-gridline rounded font-mono text-xs text-ink" data-editable="true">Thiết kế Nội thất & Chi tiết đồ gỗ</span>
+                                <span class="px-3 py-1.5 bg-paper border border-gridline rounded font-mono text-xs text-ink" data-editable="true">Diễn họa Kiến trúc & Ánh sáng</span>
+                                <span class="px-3 py-1.5 bg-paper border border-gridline rounded font-mono text-xs text-ink" data-editable="true">Lựa chọn Vật liệu & Bảng màu</span>
+                                <span class="px-3 py-1.5 bg-paper border border-gridline rounded font-mono text-xs text-ink" data-editable="true">Giám sát tác giả & Phối hợp MEP</span>
+                                <span class="px-3 py-1.5 bg-paper border border-gridline rounded font-mono text-xs text-ink" data-editable="true">Phác thảo tay (Freehand Sketching)</span>
+                            </div>
+                        </div>
+
+                        <!-- Languages Box -->
+                        <div class="bg-paper p-4 border border-gridline rounded space-y-2">
+                            <div class="font-mono text-[11px] text-concrete uppercase">NGÔN NGỮ GIAO TIẾP</div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="font-medium" data-editable="true">Tiếng Việt</span>
+                                <span class="font-mono text-xs text-concrete" data-editable="true">Bản ngữ (Native)</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm border-t border-gridline pt-2">
+                                <span class="font-medium" data-editable="true">Tiếng Anh Chuyên Ngành</span>
+                                <span class="font-mono text-xs text-concrete" data-editable="true">Đọc hiểu & Giao tiếp tốt</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 05: CONTACT & COLLABORATION -->
+        <section id="contact" class="py-16 md:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="font-mono text-xs text-terracotta tracking-widest uppercase">05 // KẾT NỐI & TRAO ĐỔI</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+                        Cùng Kiến Tạo Không Gian Ý Nghĩa
+                    </h2>
+                    <p class="text-sm sm:text-base text-concrete leading-relaxed" data-editable="true">
+                        Tôi luôn cởi mở với các cơ hội hợp tác thiết kế công trình, dự án kiến trúc – nội thất mới hoặc vị trí Kiến trúc sư tại các văn phòng thiết kế sáng tạo.
+                    </p>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="p-4 border border-gridline bg-white rounded flex items-center justify-between">
+                            <div>
+                                <div class="font-mono text-[10px] text-concrete uppercase">HỘP THƯ TRỰC TIẾP</div>
+                                <a href="mailto:ledangkhoi0405@gmail.com" class="font-mono text-sm font-medium text-ink hover:text-terracotta" data-editable="true">
+                                    ledangkhoi0405@gmail.com
+                                </a>
+                            </div>
+                            <button onclick="copyEmail()" class="no-print px-3 py-1.5 bg-paper hover:bg-ink hover:text-paper border border-gridline rounded font-mono text-xs transition-colors cursor-pointer">
+                                Sao chép
+                            </button>
+                        </div>
+
+                        <!-- Social Portfolio Links -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 font-mono text-xs">
+                            <a href="https://sites.google.com/view/ledangkhoi" target="_blank" rel="noopener" class="p-3 border border-gridline bg-white hover:border-terracotta hover:text-terracotta rounded text-center transition-colors">
+                                GOOGLE SITE ↗
+                            </a>
+                            <a href="#projects" class="p-3 border border-gridline bg-white hover:border-terracotta hover:text-terracotta rounded text-center transition-colors">
+                                BEHANCE ↗
+                            </a>
+                            <a href="#projects" class="p-3 border border-gridline bg-white hover:border-terracotta hover:text-terracotta rounded text-center transition-colors">
+                                LINKEDIN ↗
+                            </a>
+                            <a href="#projects" class="p-3 border border-gridline bg-white hover:border-terracotta hover:text-terracotta rounded text-center transition-colors">
+                                INSTAGRAM ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Architectural Inquiry Form -->
+                <div class="no-print lg:col-span-7">
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="arch-corner border border-gridline bg-white p-6 sm:p-8 rounded shadow-sm space-y-5">
+                        <div class="flex items-center justify-between border-b border-gridline pb-3">
+                            <span class="font-mono text-xs font-semibold uppercase tracking-wider">PHIẾU YÊU CẦU TRAO ĐỔI // INQUIRY FORM</span>
+                            <span class="font-mono text-[10px] text-concrete">TO: ledangkhoi0405@gmail.com</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase text-concrete mb-1.5">Họ tên / Đơn vị *</label>
+                                <input type="text" id="senderName" required placeholder="Nguyễn Văn A / Công ty..." 
+                                       class="w-full px-3.5 py-2.5 bg-paper border border-gridline rounded text-sm focus:outline-none focus:border-terracotta">
+                            </div>
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase text-concrete mb-1.5">Email của bạn *</label>
+                                <input type="email" id="senderEmail" required placeholder="email@domain.com" 
+                                       class="w-full px-3.5 py-2.5 bg-paper border border-gridline rounded text-sm focus:outline-none focus:border-terracotta">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-[11px] uppercase text-concrete mb-1.5">Chủ đề trao đổi</label>
+                            <select id="inquirySubject" class="w-full px-3.5 py-2.5 bg-paper border border-gridline rounded text-sm focus:outline-none focus:border-terracotta">
+                                <option value="Cơ hội tuyển dụng / Hợp tác Studio">Cơ hội tuyển dụng / Hợp tác Studio</option>
+                                <option value="Tư vấn thiết kế Kiến trúc & Nội thất">Tư vấn thiết kế Kiến trúc & Nội thất</option>
+                                <option value="Trao đổi chuyên môn / Khác">Trao đổi chuyên môn / Khác</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-[11px] uppercase text-concrete mb-1.5">Nội dung chi tiết *</label>
+                            <textarea id="senderMessage" rows="4" required placeholder="Mô tả ngắn gọn về dự án, vị trí công việc hoặc thời gian trao đổi..." 
+                                      class="w-full px-3.5 py-2.5 bg-paper border border-gridline rounded text-sm focus:outline-none focus:border-terracotta"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                            <span class="font-mono text-[11px] text-concrete">Hệ thống sẽ mở trình gửi email trực tiếp tới Lê Đăng Khôi.</span>
+                            <button type="submit" class="px-6 py-3 bg-ink text-paper hover:bg-terracotta font-mono text-xs uppercase tracking-wider rounded transition-colors inline-flex items-center gap-2 cursor-pointer">
+                                <span>Gửi Lời Nhắn</span>
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gridline bg-paperDark/70 py-8 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-xs text-concrete">
+            <div>
+                © 2026 <span class="text-ink font-semibold">LÊ ĐĂNG KHÔI</span> — ARCHITECTURAL PORTFOLIO & CV.
+            </div>
+            <div class="flex items-center gap-6">
+                <span>ALL DIMENSIONS IN MILLIMETERS</span>
+                <a href="#" class="text-ink hover:text-terracotta">TOP ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL (Architectural Sheet View) -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden bg-ink/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div class="bg-paper border border-gridline max-w-4xl w-full rounded shadow-2xl overflow-hidden my-auto animate-[fadeIn_0.2s_ease-out]">
+            <!-- Modal Header -->
+            <div class="bg-white px-6 py-4 border-b border-gridline flex items-center justify-between">
+                <div class="font-mono text-xs text-terracotta" id="modalCode">PRJ // 01</div>
+                <button onclick="closeProjectModal()" class="p-1.5 hover:bg-paperDark rounded text-ink cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 max-h-[82vh] overflow-y-auto">
+                <div class="md:col-span-7 space-y-4">
+                    <div class="aspect-[16/11] bg-paperDark rounded overflow-hidden border border-gridline">
+                        <img id="modalImg" src="" alt="Project Preview" class="w-full h-full object-cover">
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 font-mono text-[11px] bg-white p-3 border border-gridline rounded">
+                        <div>
+                            <span class="text-concrete block text-[10px]">DIỆN TÍCH</span>
+                            <span id="modalArea" class="font-semibold text-ink">280 m²</span>
+                        </div>
+                        <div>
+                            <span class="text-concrete block text-[10px]">ĐỊA ĐIỂM</span>
+                            <span id="modalLocation" class="font-semibold text-ink">TP.HCM</span>
+                        </div>
+                        <div>
+                            <span class="text-concrete block text-[10px]">NĂM</span>
+                            <span id="modalYear" class="font-semibold text-ink">2025</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-5 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <span id="modalCategoryLabel" class="inline-block px-2.5 py-1 bg-terracotta/10 text-terracotta font-mono text-[10px] uppercase rounded">
+                            NHÀ Ở & BIỆT THỰ
+                        </span>
+                        <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Tên Dự Án</h3>
+                        <div class="font-mono text-xs text-concrete" id="modalRole">Vai trò: Kiến trúc sư chủ trì</div>
+                        <p id="modalDesc" class="text-sm text-ink/85 leading-relaxed pt-2 border-t border-gridline">
+                            Mô tả chi tiết dự án...
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-4 border border-gridline rounded space-y-2">
+                        <div class="font-mono text-[10px] text-concrete uppercase">VẬT LIỆU & GIẢI PHÁP CHÍNH</div>
+                        <p id="modalMaterials" class="text-xs text-ink font-medium">
+                            Bê tông trần, gỗ sồi tự nhiên, đá bazan khò mặt, hệ lam nhôm chắn nắng.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD PROJECT MODAL -->
+    <div id="addProjectModal" class="fixed inset-0 z-50 hidden bg-ink/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-paper border border-gridline max-w-lg w-full rounded shadow-2xl overflow-hidden">
+            <div class="bg-white px-6 py-4 border-b border-gridline flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold uppercase">THÊM CÔNG TRÌNH MỚI</span>
+                <button onclick="closeAddProjectModal()" class="p-1 hover:bg-paperDark rounded cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="submitNewProject(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block font-mono text-[11px] uppercase text-concrete mb-1">Tên công trình *</label>
+                    <input type="text" id="newPrjTitle" required placeholder="VD: Biệt Thự Vườn Thảo Điền" class="w-full px-3 py-2 bg-white border border-gridline rounded text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase text-concrete mb-1">Danh mục</label>
+                        <select id="newPrjCategory" class="w-full px-3 py-2 bg-white border border-gridline rounded text-sm">
+                            <option value="residential">Nhà ở & Biệt thự</option>
+                            <option value="commercial">Thương mại & Văn phòng</option>
+                            <option value="interior">Nội thất & Cảnh quan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase text-concrete mb-1">Năm thực hiện</label>
+                        <input type="text" id="newPrjYear" value="2026" class="w-full px-3 py-2 bg-white border border-gridline rounded text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase text-concrete mb-1">Diện tích</label>
+                        <input type="text" id="newPrjArea" placeholder="VD: 320 m²" class="w-full px-3 py-2 bg-white border border-gridline rounded text-sm">
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase text-concrete mb-1">Địa điểm</label>
+                        <input type="text" id="newPrjLocation" placeholder="VD: Quận 2, TP.HCM" class="w-full px-3 py-2 bg-white border border-gridline rounded text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-mono text-[11px] uppercase text-concrete mb-1">Link hình ảnh (tùy chọn)</label>
+                    <input type="url" id="newPrjImage" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 bg-white border border-gridline rounded text-sm">
+                </div>
+                <div>
+                    <label class="block font-mono text-[11px] uppercase text-concrete mb-1">Mô tả ý tưởng kiến trúc</label>
+                    <textarea id="newPrjDesc" rows="3" required placeholder="Mô tả giải pháp không gian, ánh sáng và vật liệu..." class="w-full px-3 py-2 bg-white border border-gridline rounded text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAddProjectModal()" class="px-4 py-2 border border-gridline rounded font-mono text-xs cursor-pointer">Hủy</button>
+                    <button type="submit" class="px-5 py-2 bg-ink text-paper hover:bg-terracotta rounded font-mono text-xs cursor-pointer">Thêm Dự Án</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Box (Replaces alert()) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-ink text-paper px-4 py-3 rounded shadow-lg border border-terracotta/50 flex items-center gap-2.5 font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            <span id="toastMessage">Thông báo</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Sample Architectural Portfolio Data for Lê Đăng Khôi
+        const defaultProjects = [
+            {
+                id: 1,
+                code: "PRJ // 01",
+                title: "Courtyard Tropical Villa — Nhà Vườn Nhiệt Đới",
+                category: "residential",
+                categoryLabel: "NHÀ Ở & BIỆT THỰ",
+                area: "340 m²",
+                location: "Thủ Đức, TP.HCM",
+                year: "2025",
+                role: "Kiến trúc sư Chủ trì Thiết kế",
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85",
+                desc: "Công trình khai thác cấu trúc sân trong truyền thống kết hợp hệ mái hiên vươn rộng giúp cản bức xạ nhiệt trực tiếp, tạo luồng đối lưu không khí xuyên suốt các không gian sinh hoạt.",
+                materials: "Bê tông trần định hình, gạch thông gió đất nung, gỗ Teak tái chế, đá ong xám."
+            },
+            {
+                id: 2,
+                code: "PRJ // 02",
+                title: "Monolith Specialty Coffee & Gallery",
+                category: "commercial",
+                categoryLabel: "THƯƠNG MẠI & VĂN PHÒNG",
+                area: "210 m²",
+                location: "Quận 1, TP.HCM",
+                year: "2025",
+                role: "Thiết kế Kiến trúc & Nội thất",
+                image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85",
+                desc: "Không gian trải nghiệm cà phê kết hợp triển lãm nghệ thuật tối giản. Quầy bar nguyên khối đóng vai trò trung tâm điều hướng ánh sáng giếng trời và tầm nhìn khách hàng.",
+                materials: "Đá mài Terrazzo, thép đen cán nguội, vữa hiệu ứng Stucco, kính lấy sáng khuếch tán."
+            },
+            {
+                id: 3,
+                code: "PRJ // 03",
+                title: "Zen Penthouse — Căn Hộ Ánh Sáng Tĩnh Tại",
+                category: "interior",
+                categoryLabel: "NỘI THẤT & CẢNH QUAN",
+                area: "185 m²",
+                location: "Quận 7, TP.HCM",
+                year: "2024",
+                role: "Kiến trúc sư Nội thất",
+                image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
+                desc: "Tái cấu trúc mặt bằng căn hộ thông tầng theo tinh thần Japandi đương đại. Loại bỏ các vách ngăn cứng nhắc để mở rộng chiều sâu không gian và kết nối cảnh quan sông Sài Gòn.",
+                materials: "Gỗ sồi trắng tự nhiên, vải lanh thô, đá Travertine, hệ chiếu sáng gián tiếp CRI>95."
+            },
+            {
+                id: 4,
+                code: "PRJ // 04",
+                title: "The Atrium Creative Studio Office",
+                category: "commercial",
+                categoryLabel: "THƯƠNG MẠI & VĂN PHÒNG",
+                area: "450 m²",
+                location: "Bình Thạnh, TP.HCM",
+                year: "2024",
+                role: "Kiến trúc sư Thiết kế & BIM",
+                image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85",
+                desc: "Văn phòng làm việc sáng tạo với khoảng thông tầng trung tâm kết nối 3 tầng làm việc, khuyến khích sự tương tác tự nhiên và tích hợp mảng xanh nội thất.",
+                materials: "Sàn bê tông đánh bóng, hệ vách kính khung nhôm mảnh, gỗ tiêu âm đục lỗ."
+            },
+            {
+                id: 5,
+                code: "PRJ // 05",
+                title: "Townhouse 4x18m — Nhà Phố Thông Tầng Xanh",
+                category: "residential",
+                categoryLabel: "NHÀ Ở & BIỆT THỰ",
+                area: "260 m²",
+                location: "Phú Nhuận, TP.HCM",
+                year: "2023",
+                role: "Kiến trúc sư Triển khai & Thiết kế",
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85",
+                desc: "Giải bài toán thiếu sáng và bí khí đặc trưng của nhà ống đô thị Việt Nam thông qua trục giếng trời kép và cầu thang thép bản mảnh treo giữa không trung.",
+                materials: "Gạch trần không trát, thép tấm sơn tĩnh điện, kính cường lực Low-E, cây xanh bản địa."
+            },
+            {
+                id: 6,
+                code: "PRJ // 06",
+                title: "Dalat Pine Hill Retreat — Nhà Nghỉ Dưỡng Đồi Thông",
+                category: "residential",
+                categoryLabel: "NHÀ Ở & BIỆT THỰ",
+                area: "290 m²",
+                location: "Đà Lạt, Lâm Đồng",
+                year: "2023",
+                role: "Thiết kế Ý tưởng & Diễn họa",
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=85",
+                desc: "Công trình nương theo độ dốc tự nhiên của triền đồi thông nhằm hạn chế tối đa việc san lấp địa hình, mở ra khung cửa kính panorama ôm trọn rừng thông buổi sớm.",
+                materials: "Đá chẻ địa phương, gỗ thông biến tính nhiệt, mái ngói phẳng màu xám đá."
+            }
+        ];
+
+        let projects = [...defaultProjects];
+        let currentFilter = 'all';
+        let isEditMode = false;
+
+        // Render Projects Grid
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projectsGrid');
+            const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(prj => `
+                <article class="project-card group border border-gridline bg-white rounded overflow-hidden flex flex-col justify-between transition-all hover:border-ink">
+                    <div>
+                        <!-- Card Top Technical Header -->
+                        <div class="px-4 py-2.5 border-b border-gridline flex items-center justify-between font-mono text-[10px] text-concrete bg-paper/60">
+                            <span>${prj.code}</span>
+                            <span>${prj.year} // ${prj.area}</span>
+                        </div>
+
+                        <!-- Image Container -->
+                        <div class="project-img-wrap relative aspect-[4/3] overflow-hidden bg-paperDark cursor-pointer" onclick="openProjectModal(${prj.id})">
+                            <img src="${prj.image}" 
+                                 onerror="this.src='https://placehold.co/800x600/EFECE6/181818?text=ARCHITECTURAL+PROJECT'"
+                                 alt="${prj.title}" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/20 transition-colors flex items-end p-4">
+                                <span class="opacity-0 group-hover:opacity-100 transition-opacity bg-paper text-ink font-mono text-[11px] px-3 py-1.5 rounded shadow">
+                                    XEM HỒ SƠ DỰ ÁN ↗
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-5 space-y-2.5">
+                            <div class="font-mono text-[10px] text-terracotta uppercase tracking-wider">
+                                ${prj.categoryLabel}
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-ink group-hover:text-terracotta transition-colors cursor-pointer" onclick="openProjectModal(${prj.id})" data-editable="true">
+                                ${prj.title}
+                            </h3>
+                            <p class="text-xs text-concrete line-clamp-2 leading-relaxed" data-editable="true">
+                                ${prj.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-5 py-3 border-t border-gridline flex items-center justify-between font-mono text-[11px] text-concrete bg-paper/40">
+                        <span class="flex items-center gap-1">
+                            <i data-lucide="map-pin" class="w-3 h-3 text-terracotta"></i>
+                            ${prj.location}
+                        </span>
+                        <button onclick="openProjectModal(${prj.id})" class="text-ink hover:text-terracotta font-medium cursor-pointer">
+                            Chi tiết →
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+            if (isEditMode) applyEditableState(true);
+        }
+
+        // Filter Projects
+        function filterProjects(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-ink', 'text-paper', 'border-ink');
+                    btn.classList.remove('bg-white', 'text-ink', 'border-gridline');
+                } else {
+                    btn.classList.remove('bg-ink', 'text-paper', 'border-ink');
+                    btn.classList.add('bg-white', 'text-ink', 'border-gridline');
+                }
+            });
+            renderProjects(category);
+        }
+
+        // Open Project Detail Modal
+        function openProjectModal(id) {
+            const prj = projects.find(p => p.id === id);
+            if (!prj) return;
+
+            document.getElementById('modalCode').textContent = `${prj.code} — ARCHITECTURAL DOSSIER`;
+            document.getElementById('modalImg').src = prj.image;
+            document.getElementById('modalArea').textContent = prj.area;
+            document.getElementById('modalLocation').textContent = prj.location;
+            document.getElementById('modalYear').textContent = prj.year;
+            document.getElementById('modalCategoryLabel').textContent = prj.categoryLabel;
+            document.getElementById('modalTitle').textContent = prj.title;
+            document.getElementById('modalRole').textContent = `Vai trò: ${prj.role}`;
+            document.getElementById('modalDesc').textContent = prj.desc;
+            document.getElementById('modalMaterials').textContent = prj.materials;
+
+            document.getElementById('projectModal').classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.add('hidden');
+        }
+
+        // Add Project Modal Functions
+        function openAddProjectModal() {
+            document.getElementById('addProjectModal').classList.remove('hidden');
+        }
+
+        function closeAddProjectModal() {
+            document.getElementById('addProjectModal').classList.add('hidden');
+        }
+
+        function submitNewProject(e) {
+            e.preventDefault();
+            const cat = document.getElementById('newPrjCategory').value;
+            const catLabels = {
+                residential: "NHÀ Ở & BIỆT THỰ",
+                commercial: "THƯƠNG MẠI & VĂN PHÒNG",
+                interior: "NỘI THẤT & CẢNH QUAN"
+            };
+            const nextNum = String(projects.length + 1).padStart(2, '0');
+            const imgInput = document.getElementById('newPrjImage').value.trim();
+
+            const newPrj = {
+                id: Date.now(),
+                code: `PRJ // ${nextNum}`,
+                title: document.getElementById('newPrjTitle').value.trim(),
+                category: cat,
+                categoryLabel: catLabels[cat],
+                area: document.getElementById('newPrjArea').value.trim() || "250 m²",
+                location: document.getElementById('newPrjLocation').value.trim() || "TP.HCM",
+                year: document.getElementById('newPrjYear').value.trim() || "2026",
+                role: "Kiến trúc sư Chủ trì",
+                image: imgInput || "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
+                desc: document.getElementById('newPrjDesc').value.trim(),
+                materials: "Bê tông trần, gỗ tự nhiên, kính cường lực, đá tự nhiên."
+            };
+
+            projects.unshift(newPrj);
+            renderProjects(currentFilter);
+            closeAddProjectModal();
+            e.target.reset();
+            showToast("Đã thêm dự án mới vào Portfolio!");
+        }
+
+        // Toggle Live Edit Mode (contentEditable)
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const body = document.body;
+            const banner = document.getElementById('editBanner');
+            const label = document.getElementById('editBtnLabel');
+
+            if (isEditMode) {
+                body.classList.add('edit-mode-active');
+                banner.classList.remove('hidden');
+                label.textContent = "Đang chỉnh sửa";
+                applyEditableState(true);
+                showToast("Đã bật chế độ chỉnh sửa trực tiếp trên trang.");
+            } else {
+                body.classList.remove('edit-mode-active');
+                banner.classList.add('hidden');
+                label.textContent = "Sửa nội dung";
+                applyEditableState(false);
+                showToast("Đã lưu tạm nội dung chỉnh sửa.");
+            }
+        }
+
+        function applyEditableState(state) {
+            document.querySelectorAll('[data-editable="true"]').forEach(el => {
+                el.setAttribute('contenteditable', state ? 'true' : 'false');
+            });
+        }
+
+        function resetDefaultData() {
+            location.reload();
+        }
+
+        // Change Hero Architectural Image via Prompt/Preset Cycle
+        const heroPresets = [
+            "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85",
+            "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85",
+            "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=85"
+        ];
+        let heroImgIndex = 0;
+
+        function changeHeroImage() {
+            heroImgIndex = (heroImgIndex + 1) % heroPresets.length;
+            document.getElementById('heroImage').src = heroPresets[heroImgIndex];
+            showToast("Đã chuyển đổi khung hình kiến trúc.");
+        }
+
+        // Copy Email using execCommand fallback for iFrame safety
+        function copyEmail() {
+            const emailText = document.getElementById('heroEmail').textContent.trim();
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Đã sao chép email: ${emailText}`);
+        }
+
+        // Export Personalized Clean HTML File
+        function exportCleanHTML() {
+            // Turn off edit mode before exporting so exported file looks clean
+            if (isEditMode) toggleEditMode();
+
+            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Le-Dang-Khoi-Architect-CV-Portfolio.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Đã tải xuống file Web CV hoàn chỉnh!");
+        }
+
+        // Handle Contact Form Submission via Mailto
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const subject = document.getElementById('inquirySubject').value;
+            const message = document.getElementById('senderMessage').value.trim();
+
+            const mailtoBody = `Xin chào KTS. Lê Đăng Khôi,\n\nTôi là: ${name} (${email})\n\nNội dung trao đổi:\n${message}\n\nTrân trọng.`;
+            const mailtoLink = `mailto:ledangkhoi0405@gmail.com?subject=${encodeURIComponent('[Portfolio CV] ' + subject)}&body=${encodeURIComponent(mailtoBody)}`;
+            
+            window.location.href = mailtoLink;
+            showToast("Đang mở ứng dụng gửi email tới ledangkhoi0405@gmail.com...");
+        }
+
+        // Custom Non-Blocking Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeAddProjectModal();
+            }
+        });
+
+        // Initial Render
+        renderProjects('all');
+    </script>
+</body>
+</html>
